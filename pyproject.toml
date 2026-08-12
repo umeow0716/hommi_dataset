@@ -1,0 +1,21 @@
+[project]
+name = "hommi-dataset"
+version = "0.2.0"
+description = "Convert HoMMI/FastUMI-style iPhone demonstrations to compact HDF5 datasets"
+readme = "README.md"
+authors = [
+    { name = "umeow0716", email = "jj30462281@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "h5py>=3.16.0",
+    "numpy>=2.0.0",
+    "opencv-python>=5.0.0.93",
+]
+
+[project.scripts]
+hommi-dataset = "hommi_dataset.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
