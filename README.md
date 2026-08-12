@@ -2,7 +2,9 @@
 
 Convert HoMMI/FastUMI-style iPhone demonstrations into one HDF5 dataset.
 Main RGB H.264 MP4 files are copied into HDF5 unchanged; only timestamp-aligned
-frame indices and actions are generated.
+frame indices and actions are generated. Raw ARKit main-camera poses are converted
+to gripper TCP poses with HoMMI's default iPhone 15 Pro ``I_T_TCP`` extrinsic
+before actions are sampled.
 
 ## Install
 
@@ -38,7 +40,9 @@ episode_001/
     right            uint8[original_mp4_bytes]   # dual-arm only
 ```
 
-Each 8-D action is `[x, y, z, qw, qx, qy, qz, gripper]`.
+Each 8-D action is `[x, y, z, qw, qx, qy, qz, gripper]`, where the pose is the
+gripper TCP pose (`W_T_TCP`), not the raw ARKit iPhone camera pose. The current
+default uses HoMMI's iPhone 15 Pro main-camera-to-TCP extrinsic for every input.
 `video_index[t, arm]` points to the original 60 FPS MP4 frame corresponding to
 dataset timestep `t`.
 

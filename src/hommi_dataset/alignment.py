@@ -10,7 +10,7 @@ import numpy.typing as npt
 from .gripper import normalized_gripper_values, video_frame_count
 from .models import EpisodeFiles, GripperCalibration, PreparedArmEpisode, StreamTimes
 from .source import load_json, parse_timestamp, stream_times_from_json
-from .utils import transform_matrix_to_pose7d
+from .utils import iphone15_pro_camera_to_tcp, transform_matrix_to_pose7d
 
 
 def pose_data(
@@ -35,7 +35,11 @@ def pose_data(
     if np.any(np.diff(pose_times) <= 0.0):
         raise ValueError(f"poseTimes are not strictly increasing in {path}")
 
-    return pose_times, transform_matrix_to_pose7d(transforms)
+    # HoMMI trains on the gripper TCP pose, not the raw ARKit main-camera pose.
+    # Apply the same default iPhone 15 Pro main-camera -> TCP extrinsic used by
+    # the upstream HoMMI iPhone pipeline before converting to xyz + quaternion.
+    tcp_transforms = iphone15_pro_camera_to_tcp(transforms)
+    return pose_times, transform_matrix_to_pose7d(tcp_transforms)
 
 
 def prepare_arm_episode(
